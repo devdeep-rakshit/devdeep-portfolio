@@ -2,6 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('view') === 'desktop') return;
+      var isMobileUA = /Android|webOS|iPhone|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+      var isNarrow = window.innerWidth <= 768;
+      if (isMobileUA || isNarrow) {
+        window.location.replace('mobile/' + window.location.search + window.location.hash);
+      }
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="description" content="Devdeep Rakshit — Class 12 PCM Student, Web Developer & Cybersecurity Enthusiast. Featuring a real-time WebGL Interstellar black hole portfolio experience." />
   <meta name="theme-color" content="#050505" />
