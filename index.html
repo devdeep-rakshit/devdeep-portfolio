@@ -2,351 +2,436 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Devdeep Rakshit — Student (Class 12 PCM), Developer & Cybersecurity Enthusiast. Building creative digital experiences and modern web projects." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Devdeep Rakshit — Class 12 PCM Student, Web Developer & Cybersecurity Enthusiast. Featuring a real-time WebGL Interstellar black hole portfolio experience." />
   <meta name="theme-color" content="#050505" />
-  <meta property="og:title" content="Devdeep Rakshit — Portfolio" />
-  <meta property="og:description" content="Student passionate about technology, programming, cybersecurity, and building creative digital experiences." />
+  <meta property="og:title" content="Devdeep Rakshit — Singularity Portfolio" />
+  <meta property="og:description" content="Student passionate about technology, programming, cybersecurity, and building creative digital experiences — set in real-time curved spacetime." />
   <meta property="og:type" content="website" />
   <title>Devdeep Rakshit — Developer &amp; Cybersecurity Enthusiast</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050505'/%3E%3Cellipse cx='32' cy='32' rx='26' ry='6' fill='none' stroke='%2300E5FF' stroke-width='2.5' transform='rotate(-16 32 32)'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23000' stroke='%238B5CF6' stroke-width='2'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Ambient Background -->
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="bg-glow bg-glow-cyan" aria-hidden="true"></div>
-  <div class="bg-glow bg-glow-purple" aria-hidden="true"></div>
-  <div class="bg-vignette" aria-hidden="true"></div>
+  <!-- Real-Time Schwarzschild Gravitational Lensing Canvas -->
+  <canvas id="singularity-canvas" aria-hidden="true"></canvas>
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Navigation -->
-  <header class="nav" id="top">
-    <a href="#top" class="nav-brand">
-      <span class="brand-dot"></span>
-      <span>DR<span class="accent">.dev</span></span>
+  <!-- Subtle Desktop Precision Reticle -->
+  <div class="reticle" id="reticle" aria-hidden="true">
+    <span class="reticle-ring"></span>
+    <span class="reticle-dot"></span>
+  </div>
+
+  <!-- Exit Immersive Orbit Pill -->
+  <button type="button" class="exit-orbit mono" id="exit-orbit" aria-label="Exit immersive orbit mode">
+    <span>&larr; EXIT ORBIT VIEW</span>
+    <span class="dim">[ESC]</span>
+  </button>
+
+  <!-- Minimal Spacecraft Navigation Bar -->
+  <header class="topbar" id="top-bar">
+    <a href="#top" class="brand" aria-label="Devdeep Rakshit home">
+      <span class="brand-glyph" aria-hidden="true"></span>
+      <span class="brand-name">DEVDEEP</span>
+      <span class="brand-sep mono">//</span>
+      <span class="brand-tag mono">DR.01</span>
     </a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#focus">Focus</a>
-      <a href="#contact">Contact</a>
+
+    <nav class="nav-links mono" aria-label="Primary navigation">
+      <a href="#about">DOSSIER</a>
+      <a href="#missions">MISSIONS</a>
+      <a href="#focus">SYSTEMS</a>
+      <a href="#contact">TRANSMIT</a>
     </nav>
-    <a href="#contact" class="nav-cta">Connect</a>
+
+    <div class="hud-controls">
+      <button type="button" class="hud-btn mono" id="mode-toggle" aria-pressed="false" title="Switch black hole spectrum">
+        <span class="mode-swatch" aria-hidden="true"></span>
+        <span data-mode-label>SINGULARITY</span>
+      </button>
+      <button type="button" class="hud-btn mono hide-sm" id="orbit-toggle" aria-pressed="false" title="Hide UI and orbit Gargantua">
+        <span>ORBIT</span>
+      </button>
+      <button type="button" class="hud-btn mono hide-xs" id="audio-toggle" aria-pressed="false" title="Toggle Interstellar ambient audio">
+        <span data-audio-label>AUDIO</span>
+      </button>
+      <button type="button" class="hud-btn mono icon-only" id="terminal-toggle" title="Open Command Console ( / )" aria-label="Open Command Console">
+        <span>&gt;_</span>
+      </button>
+    </div>
   </header>
 
-  <main class="container">
-    <!-- Hero Section -->
-    <section class="hero reveal">
-      <div class="status-pill">
-        <span class="pulse-dot"></span>
-        <span>~/student/class-12-pcm</span>
-      </div>
+  <!-- Live General Relativity Telemetry Strip (bottom-left, clear of right-side cards) -->
+  <aside class="telemetry-rail mono" aria-label="Orbital telemetry">
+    <div class="tele-item">
+      <span class="tele-k">RADIUS</span>
+      <span class="tele-v" id="hud-radius">16.20 rₛ</span>
+    </div>
+    <span class="tele-sep" aria-hidden="true"></span>
+    <div class="tele-item">
+      <span class="tele-k">DILATION</span>
+      <span class="tele-v" id="hud-dilation">1.032×</span>
+    </div>
+    <span class="tele-sep" aria-hidden="true"></span>
+    <div class="tele-item">
+      <span class="tele-k">MISSION</span>
+      <span class="tele-v" id="hud-clock">T+00:00</span>
+    </div>
+  </aside>
 
-      <h1 class="hero-title">
-        Devdeep <span class="gradient-text">Rakshit</span>
-      </h1>
-
-      <p class="hero-subtitle">
-        <span class="mono prefix">&gt;_</span>
-        <span id="typewriter" data-phrases='["Class 12 PCM Student", "Web Developer & Builder", "Cybersecurity Explorer", "Creative Technologist"]'>Class 12 PCM Student</span>
-        <span class="cursor" aria-hidden="true"></span>
-      </p>
-
-      <p class="hero-bio">
-        I'm a student passionate about technology, programming, cybersecurity, and building creative digital experiences. I enjoy experimenting with new technologies, developing web projects, and turning ideas into functional products.
-      </p>
-
-      <!-- Quick Bio Links (optimized for Instagram visitors) -->
-      <div class="hero-actions">
-        <a href="#projects" class="btn btn-primary">
-          <span>Explore Projects</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-        </a>
-        <a href="https://github.com/devdeep-rakshit" target="_blank" rel="noopener noreferrer" class="btn btn-glass">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-          <span>GitHub</span>
-        </a>
-        <a href="https://instagram.com/devdeep_rakshit" target="_blank" rel="noopener noreferrer" class="btn btn-glass">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-          <span>Instagram</span>
-        </a>
-        <a href="mailto:devdeeprakshit1@gmail.com" class="btn btn-glass">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-          <span>Email</span>
-        </a>
-      </div>
-
-      <!-- Compact Stats Strip -->
-      <div class="stats-bar glass">
-        <div class="stat">
-          <span class="stat-value mono">01</span>
-          <span class="stat-label">Class 12 PCM</span>
-        </div>
-        <div class="stat-divider" aria-hidden="true"></div>
-        <div class="stat">
-          <span class="stat-value mono">02</span>
-          <span class="stat-label">Web &amp; Systems</span>
-        </div>
-        <div class="stat-divider" aria-hidden="true"></div>
-        <div class="stat">
-          <span class="stat-value mono">03</span>
-          <span class="stat-label">Cybersecurity Lab</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="section reveal">
-      <div class="section-header">
-        <span class="section-tag mono">01 // ABOUT</span>
-        <h2 class="section-title">Turning curiosity into <span class="accent">code</span></h2>
-      </div>
-
-      <div class="about-grid">
-        <div class="glass card about-card">
-          <div class="terminal-bar">
-            <span class="dot red"></span>
-            <span class="dot yellow"></span>
-            <span class="dot green"></span>
-            <span class="mono terminal-title">profile.json</span>
-          </div>
-          <pre class="code-block"><code><span class="c-punct">{</span>
-  <span class="c-key">"name"</span>: <span class="c-str">"Devdeep Rakshit"</span>,
-  <span class="c-key">"education"</span>: <span class="c-str">"Class 12 (PCM)"</span>,
-  <span class="c-key">"interests"</span>: [
-    <span class="c-str">"Cybersecurity"</span>,
-    <span class="c-str">"Web Development"</span>,
-    <span class="c-str">"Networking"</span>,
-    <span class="c-str">"AI Tools"</span>
-  ],
-  <span class="c-key">"status"</span>: <span class="c-accent">"Building &amp; Learning"</span>
-<span class="c-punct">}</span></code></pre>
-        </div>
-
-        <div class="glass card about-text">
-          <p>
-            Outside of Physics, Chemistry, and Mathematics, I spend my time exploring how software and networks really work under the hood.
-          </p>
-          <p>
-            From local Wi-Fi device ecosystems to real-time browser utilities and Python networking experiments, I love shipping small, sharp tools that feel effortless to use.
-          </p>
-          <div class="chip-row">
-            <span class="chip">Python</span>
-            <span class="chip">JavaScript</span>
-            <span class="chip">HTML / CSS</span>
-            <span class="chip">Networking</span>
-            <span class="chip">Cybersecurity</span>
-            <span class="chip">AI Workflows</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="section reveal">
-      <div class="section-header">
-        <span class="section-tag mono">02 // PROJECTS</span>
-        <h2 class="section-title">Featured <span class="accent-purple">work</span></h2>
-        <p class="section-desc">Selected public builds from GitHub and ongoing lab tracks.</p>
-      </div>
-
-      <div class="projects-grid">
-        <!-- AirBridge -->
-        <article class="glass card project-card" data-glow="cyan">
-          <div class="project-top">
-            <span class="project-badge mono">ECOSYSTEM</span>
-            <span class="project-year mono">GitHub</span>
-          </div>
-          <h3 class="project-title">AirBridge</h3>
-          <p class="project-desc">
-            Zero-account local Wi-Fi PC + Phone ecosystem app with QR pairing, file transfer, clipboard sync, remote trackpad, and virtual webcam.
-          </p>
-          <div class="project-tags">
-            <span>Local Wi-Fi</span>
-            <span>QR Pairing</span>
-            <span>VBScript</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/devdeep-rakshit/airbridge" target="_blank" rel="noopener noreferrer" class="link-inline">
-              Source Code
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-            </a>
-          </div>
-        </article>
-
-        <!-- Full-Duplex Speed Test -->
-        <article class="glass card project-card" data-glow="purple">
-          <div class="project-top">
-            <span class="project-badge mono purple">WEB UTILITY</span>
-            <span class="project-year mono">Live</span>
-          </div>
-          <h3 class="project-title">Full-Duplex Speed Test</h3>
-          <p class="project-desc">
-            Simultaneous full-duplex internet speed test that measures concurrent download, upload, loaded latency (bufferbloat), and jitter in the browser.
-          </p>
-          <div class="project-tags">
-            <span>HTML</span>
-            <span>Networking</span>
-            <span>Browser API</span>
-          </div>
-          <div class="project-links">
-            <a href="https://devdeep-rakshit.github.io/full-duplex-speed-test/" target="_blank" rel="noopener noreferrer" class="link-inline primary">
-              Live Demo
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-            </a>
-            <a href="https://github.com/devdeep-rakshit/full-duplex-speed-test" target="_blank" rel="noopener noreferrer" class="link-inline">
-              Code
-            </a>
-          </div>
-        </article>
-
-        <!-- UPI QR Maker -->
-        <article class="glass card project-card" data-glow="cyan">
-          <div class="project-top">
-            <span class="project-badge mono">TOOL</span>
-            <span class="project-year mono">Live</span>
-          </div>
-          <h3 class="project-title">UPI QR Maker</h3>
-          <p class="project-desc">
-            Fast, custom UPI QR code generator with editable payment amounts and optional transaction notes — runs completely client-side.
-          </p>
-          <div class="project-tags">
-            <span>HTML</span>
-            <span>QR Code</span>
-            <span>Client-Side</span>
-          </div>
-          <div class="project-links">
-            <a href="https://devdeep-rakshit.github.io/upi-qr-maker/" target="_blank" rel="noopener noreferrer" class="link-inline primary">
-              Live Demo
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-            </a>
-            <a href="https://github.com/devdeep-rakshit/upi-qr-maker" target="_blank" rel="noopener noreferrer" class="link-inline">
-              Code
-            </a>
-          </div>
-        </article>
-
-        <!-- Cybersecurity Lab -->
-        <article class="glass card project-card" data-glow="purple">
-          <div class="project-top">
-            <span class="project-badge mono purple">LAB</span>
-            <span class="project-year mono">Ongoing</span>
-          </div>
-          <h3 class="project-title">Cybersecurity Lab</h3>
-          <p class="project-desc">
-            Exploring Python networking, client-server architecture, secure communication fundamentals, and ethical cybersecurity concepts.
-          </p>
-          <div class="project-tags">
-            <span>Python</span>
-            <span>Sockets</span>
-            <span>Security</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/devdeep-rakshit" target="_blank" rel="noopener noreferrer" class="link-inline">
-              Explore Profile
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-            </a>
-          </div>
-        </article>
-
-        <!-- Web Experiments -->
-        <article class="glass card project-card" data-glow="cyan">
-          <div class="project-top">
-            <span class="project-badge mono">SANDBOX</span>
-            <span class="project-year mono">Ongoing</span>
-          </div>
-          <h3 class="project-title">Web Experiments</h3>
-          <p class="project-desc">
-            Building interactive websites, visual micro-apps, and experimenting with modern web technologies and AI-assisted workflows.
-          </p>
-          <div class="project-tags">
-            <span>UI/UX</span>
-            <span>JavaScript</span>
-            <span>AI Tools</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/devdeep-rakshit?tab=repositories" target="_blank" rel="noopener noreferrer" class="link-inline">
-              View All Repos
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-            </a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- Focus Areas -->
-    <section id="focus" class="section reveal">
-      <div class="section-header">
-        <span class="section-tag mono">03 // FOCUS</span>
-        <h2 class="section-title">What I'm <span class="accent">exploring</span></h2>
-      </div>
-
-      <div class="focus-grid">
-        <div class="glass card focus-card">
-          <div class="focus-icon cyan">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-          </div>
-          <h3>Ethical Cybersecurity</h3>
-          <p>Understanding networking protocols, client-server security, and defensive fundamentals through hands-on Python labs.</p>
-        </div>
-
-        <div class="glass card focus-card">
-          <div class="focus-icon purple">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-          </div>
-          <h3>Web Engineering</h3>
-          <p>Crafting fast, mobile-first interfaces and zero-bloat browser tools with clean architecture and futuristic aesthetics.</p>
-        </div>
-
-        <div class="glass card focus-card">
-          <div class="focus-icon cyan">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3m0 14v3M4.93 4.93l2.12 2.12m9.9 9.9l2.12 2.12M2 12h3m14 0h3M4.93 19.07l2.12-2.12m9.9-9.9l2.12-2.12"></path></svg>
-          </div>
-          <h3>AI &amp; Automation</h3>
-          <p>Combining modern AI tools with creative coding to prototype ideas faster and turn concepts into working products.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="section reveal">
-      <div class="glass card contact-card">
-        <span class="section-tag mono">04 // CONNECT</span>
-        <h2 class="contact-title">Let's build something <span class="gradient-text">futuristic</span></h2>
-        <p class="contact-desc">
-          Always open to interesting tech chats, collaborations, and creative web experiments.
+  <main class="shell" id="top">
+    <!-- ============ HERO / EVENT HORIZON ============ -->
+    <section class="hero reveal visible">
+      <div class="hero-copy">
+        <p class="coord-line mono">
+          <span data-scramble>SECTOR 07 &middot; 22.57&deg;N 88.36&deg;E</span>
+          <span class="coord-sep">&middot;</span>
+          <span class="nowrap">CLASS 12 PCM</span>
         </p>
 
-        <div class="contact-links">
-          <a href="mailto:devdeeprakshit1@gmail.com" class="contact-tile">
-            <span class="mono tile-label">EMAIL</span>
-            <span class="tile-value">devdeeprakshit1@gmail.com</span>
+        <h1 class="hero-title">
+          Devdeep<br />
+          <span class="title-offset">Rakshit</span>
+        </h1>
+
+        <p class="hero-role">
+          Building digital systems across <strong>web engineering</strong>, <strong>networking</strong>, and <strong>cybersecurity</strong>.
+        </p>
+
+        <p class="hero-bio">
+          I'm a student passionate about technology, programming, cybersecurity, and building creative digital experiences. I enjoy experimenting with new technologies, developing web projects, and turning ideas into functional products.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#missions" class="btn btn-primary">
+            <span>Enter Mission Archive</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
           </a>
-          <a href="https://github.com/devdeep-rakshit" target="_blank" rel="noopener noreferrer" class="contact-tile">
-            <span class="mono tile-label">GITHUB</span>
-            <span class="tile-value">@devdeep-rakshit</span>
+          <a href="https://github.com/devdeep-rakshit" target="_blank" rel="noopener noreferrer" class="btn btn-glass">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            <span>GitHub</span>
           </a>
-          <a href="https://instagram.com/devdeep_rakshit" target="_blank" rel="noopener noreferrer" class="contact-tile">
-            <span class="mono tile-label">INSTAGRAM</span>
-            <span class="tile-value">@devdeep_rakshit</span>
+          <a href="https://instagram.com/devdeep_rakshit" target="_blank" rel="noopener noreferrer" class="btn btn-glass">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            <span>Instagram</span>
           </a>
-          <a href="https://devdeep-rakshit.github.io/" target="_blank" rel="noopener noreferrer" class="contact-tile">
-            <span class="mono tile-label">PORTFOLIO</span>
-            <span class="tile-value">devdeep-rakshit.github.io</span>
+          <button type="button" class="btn btn-glass" data-copy="devdeeprakshit1@gmail.com">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            <span>Copy Email</span>
+          </button>
+        </div>
+
+        <p class="interaction-hint mono">
+          <span>SCROLL TO DESCEND</span>
+          <span class="hint-sep">&middot;</span>
+          <span>DRAG SKY TO ORBIT</span>
+          <span class="hint-sep hide-sm">&middot;</span>
+          <span class="hide-sm">PRESS [ / ] FOR CONSOLE</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ 01 // DOSSIER ============ -->
+    <section id="about" class="section reveal">
+      <div class="section-head">
+        <span class="section-kicker mono" data-scramble>01 // PILOT DOSSIER</span>
+        <h2 class="section-title">Curiosity bent into orbit.</h2>
+      </div>
+
+      <div class="dossier-layout">
+        <div class="panel dossier-narrative">
+          <p class="lead">
+            Between Physics, Chemistry, and Mathematics, I spend my hours reverse-engineering how systems talk across networks and designing interfaces that feel calm, sharp, and alive.
+          </p>
+          <p class="body-muted">
+            Like tracing light around a gravity well, I prefer first principles over shortcuts — building lightweight browser tools, zero-account LAN bridges, and hands-on Python networking experiments that actually solve everyday problems.
+          </p>
+          <blockquote class="interstellar-quote">
+            &ldquo;Mankind was born on Earth. It was never meant to die here.&rdquo;
+            <span class="mono quote-cite">// INTERSTELLAR &middot; INSPIRATION</span>
+          </blockquote>
+        </div>
+
+        <div class="panel telemetry-sheet">
+          <div class="sheet-bar mono">
+            <span>MANIFEST.JSON</span>
+            <span class="sheet-live">LIVE</span>
+          </div>
+          <pre class="code-readout"><code><span class="tk-p">{</span>
+  <span class="tk-k">"pilot"</span>: <span class="tk-s">"Devdeep Rakshit"</span>,
+  <span class="tk-k">"track"</span>: <span class="tk-s">"Class 12 · PCM"</span>,
+  <span class="tk-k">"core_domains"</span>: [
+    <span class="tk-s">"Web Engineering"</span>,
+    <span class="tk-s">"Cybersecurity"</span>,
+    <span class="tk-s">"Networking"</span>,
+    <span class="tk-s">"AI Workflows"</span>
+  ],
+  <span class="tk-k">"stack"</span>: [<span class="tk-s">"Python"</span>, <span class="tk-s">"JS"</span>, <span class="tk-s">"HTML/CSS"</span>, <span class="tk-s">"GLSL"</span>],
+  <span class="tk-k">"status"</span>: <span class="tk-c">"Exploring &amp; Shipping"</span>
+<span class="tk-p">}</span></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 // MISSIONS ============ -->
+    <section id="missions" class="section reveal">
+      <div class="section-head">
+        <span class="section-kicker mono" data-scramble>02 // MISSION ARCHIVE</span>
+        <h2 class="section-title">Selected launches &amp; labs.</h2>
+        <p class="section-sub">Public builds verified from GitHub plus ongoing research tracks. Select any plate to open its full dossier.</p>
+      </div>
+
+      <div class="mission-grid">
+        <!-- Mission 01: AirBridge -->
+        <article class="mission-plate span-wide" data-mission="airbridge">
+          <div class="plate-head mono">
+            <span>MSN-01 &middot; LOCAL ECOSYSTEM</span>
+            <span class="plate-state">PUBLIC REPO</span>
+          </div>
+          <div class="plate-body">
+            <h3>AirBridge</h3>
+            <p>
+              Zero-account local Wi-Fi PC + Android ecosystem app. Pair instantly via QR code for LAN file &amp; photo transfers, clipboard sync, wireless remote trackpad, notification mirroring, and phone-as-webcam streaming.
+            </p>
+            <ul class="mini-highlights mono">
+              <li>QR Pairing</li>
+              <li>LAN Transfer</li>
+              <li>Clipboard Sync</li>
+              <li>Remote Trackpad</li>
+              <li>Virtual Webcam</li>
+            </ul>
+          </div>
+          <div class="plate-foot">
+            <div class="tag-row">
+              <span class="tag mono">Windows + Android</span>
+              <span class="tag mono">No Cloud</span>
+            </div>
+            <div class="plate-links">
+              <button type="button" class="inspect-btn mono" aria-label="Open AirBridge dossier">DOSSIER &rarr;</button>
+              <a href="https://github.com/devdeep-rakshit/airbridge" target="_blank" rel="noopener noreferrer" class="ext-link mono">SOURCE &#8599;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Mission 02: DuplexPulse -->
+        <article class="mission-plate" data-mission="duplexpulse">
+          <div class="plate-head mono">
+            <span>MSN-02 &middot; NETWORK TELEMETRY</span>
+            <span class="plate-state live">LIVE</span>
+          </div>
+          <div class="plate-body">
+            <h3>DuplexPulse</h3>
+            <p>
+              Simultaneous full-duplex internet speed test saturating parallel download and upload streams against Cloudflare's edge, with loaded latency &amp; Bufferbloat grading (A+ to F) and live Canvas telemetry.
+            </p>
+          </div>
+          <div class="plate-foot">
+            <div class="tag-row">
+              <span class="tag mono">Fetch Streams</span>
+              <span class="tag mono">Canvas API</span>
+            </div>
+            <div class="plate-links">
+              <button type="button" class="inspect-btn mono" aria-label="Open DuplexPulse dossier">DOSSIER &rarr;</button>
+              <a href="https://devdeep-rakshit.github.io/full-duplex-speed-test/" target="_blank" rel="noopener noreferrer" class="ext-link primary mono">LIVE &#8599;</a>
+              <a href="https://github.com/devdeep-rakshit/full-duplex-speed-test" target="_blank" rel="noopener noreferrer" class="ext-link mono">CODE</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Mission 03: UPI Studio -->
+        <article class="mission-plate" data-mission="upistudio">
+          <div class="plate-head mono">
+            <span>MSN-03 &middot; FINTECH UTILITY</span>
+            <span class="plate-state live">LIVE</span>
+          </div>
+          <div class="plate-body">
+            <h3>UPI Studio</h3>
+            <p>
+              Minimal single-page UPI QR code generator with editable UPI ID, payee name, amount, and transaction note. Privacy-first with zero stored data and instant mobile sharing.
+            </p>
+          </div>
+          <div class="plate-foot">
+            <div class="tag-row">
+              <span class="tag mono">HTML / JS</span>
+              <span class="tag mono">Zero Storage</span>
+            </div>
+            <div class="plate-links">
+              <button type="button" class="inspect-btn mono" aria-label="Open UPI Studio dossier">DOSSIER &rarr;</button>
+              <a href="https://devdeep-rakshit.github.io/upi-qr-maker/" target="_blank" rel="noopener noreferrer" class="ext-link primary mono">LIVE &#8599;</a>
+              <a href="https://github.com/devdeep-rakshit/upi-qr-maker" target="_blank" rel="noopener noreferrer" class="ext-link mono">CODE</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Mission 04: Cybersecurity Lab -->
+        <article class="mission-plate" data-mission="cyberlab">
+          <div class="plate-head mono">
+            <span>MSN-04 &middot; RESEARCH TRACK</span>
+            <span class="plate-state">ACTIVE LAB</span>
+          </div>
+          <div class="plate-body">
+            <h3>Cybersecurity Lab</h3>
+            <p>
+              Exploring Python networking, socket-level client-server architecture, secure communication fundamentals, and ethical cybersecurity from first principles.
+            </p>
+          </div>
+          <div class="plate-foot">
+            <div class="tag-row">
+              <span class="tag mono">Python</span>
+              <span class="tag mono">Sockets</span>
+            </div>
+            <div class="plate-links">
+              <button type="button" class="inspect-btn mono" aria-label="Open Cybersecurity Lab dossier">DOSSIER &rarr;</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Mission 05: Web Experiments -->
+        <article class="mission-plate" data-mission="webexp">
+          <div class="plate-head mono">
+            <span>MSN-05 &middot; CREATIVE R&amp;D</span>
+            <span class="plate-state">ACTIVE LAB</span>
+          </div>
+          <div class="plate-body">
+            <h3>Web Experiments</h3>
+            <p>
+              Interactive websites, procedural WebGL shaders (like the live Schwarzschild black hole behind this page), modern browser APIs, and AI-assisted digital prototypes.
+            </p>
+          </div>
+          <div class="plate-foot">
+            <div class="tag-row">
+              <span class="tag mono">WebGL / GLSL</span>
+              <span class="tag mono">AI Tools</span>
+            </div>
+            <div class="plate-links">
+              <button type="button" class="inspect-btn mono" aria-label="Open Web Experiments dossier">DOSSIER &rarr;</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 03 // SYSTEMS & PHYSICS ============ -->
+    <section id="focus" class="section reveal">
+      <div class="section-head">
+        <span class="section-kicker mono" data-scramble>03 // CORE SYSTEMS</span>
+        <h2 class="section-title">How I think &amp; build.</h2>
+      </div>
+
+      <div class="systems-grid">
+        <div class="panel system-item">
+          <span class="sys-num mono">01</span>
+          <h3>Ethical Cybersecurity</h3>
+          <p>Studying packet flow, client-server security, and defensive fundamentals through hands-on Python networking labs.</p>
+        </div>
+
+        <div class="panel system-item">
+          <span class="sys-num mono">02</span>
+          <h3>Web Engineering</h3>
+          <p>Designing mobile-first, zero-bloat web apps with custom graphics, responsive physics, and crisp typographic hierarchy.</p>
+        </div>
+
+        <div class="panel system-item">
+          <span class="sys-num mono">03</span>
+          <h3>Relativistic Visuals</h3>
+          <p>The background shader solves Schwarzschild null geodesics per pixel using midpoint integration — generating the shadow, photon ring, and Doppler-shifted disk live on your GPU.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04 // TRANSMIT ============ -->
+    <section id="contact" class="section reveal">
+      <div class="panel transmit-panel">
+        <span class="section-kicker mono" data-scramble>04 // LONG-RANGE TRANSMISSION</span>
+        <h2 class="transmit-title">Open a comms channel.</h2>
+        <p class="transmit-sub">
+          Interested in tech collaborations, creative web experiments, or talking space &amp; cybersecurity? Signal anytime.
+        </p>
+
+        <div class="channel-grid">
+          <a href="mailto:devdeeprakshit1@gmail.com" class="channel-row">
+            <span class="channel-k mono">EMAIL</span>
+            <span class="channel-v">devdeeprakshit1@gmail.com</span>
+            <span class="channel-arrow mono">&rarr;</span>
+          </a>
+          <a href="https://github.com/devdeep-rakshit" target="_blank" rel="noopener noreferrer" class="channel-row">
+            <span class="channel-k mono">GITHUB</span>
+            <span class="channel-v">github.com/devdeep-rakshit</span>
+            <span class="channel-arrow mono">&#8599;</span>
+          </a>
+          <a href="https://instagram.com/devdeep_rakshit" target="_blank" rel="noopener noreferrer" class="channel-row">
+            <span class="channel-k mono">INSTAGRAM</span>
+            <span class="channel-v">@devdeep_rakshit</span>
+            <span class="channel-arrow mono">&#8599;</span>
+          </a>
+          <a href="https://devdeep-rakshit.github.io/" target="_blank" rel="noopener noreferrer" class="channel-row">
+            <span class="channel-k mono">PORTFOLIO</span>
+            <span class="channel-v">devdeep-rakshit.github.io</span>
+            <span class="channel-arrow mono">&#8599;</span>
           </a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <p class="mono">
-      &copy; <span id="year">2026</span> Devdeep Rakshit &middot; Built with precision &amp; curiosity.
-    </p>
+  <footer class="footer mono">
+    <span>&copy; <span id="year">2026</span> DEVDEEP RAKSHIT</span>
+    <span class="foot-sep">&middot;</span>
+    <span>REAL-TIME SCHWARZSCHILD WEBGL</span>
+    <span class="foot-sep">&middot;</span>
+    <span>ZERO FRAMEWORKS</span>
   </footer>
 
-  <script src="script.js"></script>
+  <!-- Mobile Thumb Dock -->
+  <nav class="mobile-dock mono" aria-label="Quick navigation">
+    <a href="#top" class="active">HOME</a>
+    <a href="#about">INFO</a>
+    <a href="#missions">WORK</a>
+    <a href="#contact">LINK</a>
+  </nav>
+
+  <!-- Mission Dossier Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+  <aside class="drawer" id="mission-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Mission details">
+    <div class="drawer-topbar">
+      <span class="mono drawer-meta-label" id="drawer-meta-label">MSN // DOSSIER</span>
+      <button type="button" class="drawer-close mono" id="drawer-close" aria-label="Close dossier">CLOSE [ESC]</button>
+    </div>
+    <div id="drawer-content"></div>
+  </aside>
+
+  <!-- Command Console Modal -->
+  <div class="terminal-modal" id="terminal-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Command console">
+    <div class="terminal-box">
+      <div class="terminal-head mono">
+        <span>ENDURANCE // COMMAND CONSOLE</span>
+        <div class="terminal-quick">
+          <button type="button" class="term-chip mono" id="term-quick-orbit">ORBIT</button>
+          <button type="button" class="term-chip mono" id="term-quick-audio">AUDIO</button>
+          <button type="button" class="term-close mono" id="terminal-close" aria-label="Close console">&times;</button>
+        </div>
+      </div>
+      <div class="terminal-output mono" id="terminal-output">
+        <div class="term-line accent">Welcome to Devdeep Rakshit's orbital console.</div>
+        <div class="term-line">Type <strong>help</strong> for commands (try <strong>mode gargantua</strong> or <strong>orbit</strong>).</div>
+      </div>
+      <div class="terminal-prompt mono">
+        <span class="prompt-prefix">~$</span>
+        <input type="text" id="terminal-input" placeholder="type a command..." autocomplete="off" spellcheck="false" aria-label="Terminal command input" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="audio.js"></script>
+  <script src="blackhole.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
